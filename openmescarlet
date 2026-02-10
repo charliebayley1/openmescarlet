@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💘 Valentine?</title>
+
+<style>
+:root{
+  --bg1:#7a0000;           /* deep red */
+  --bg2:#ff1a1a;           /* bright red */
+  --card:#ffffffcc;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow:hidden;
+}
+
+.card{
+  background:var(--card);
+  backdrop-filter: blur(8px);
+  border:1px solid #ffffff80;
+  border-radius:24px;
+  padding:32px 28px 18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+  text-align:center;
+  width:min(600px,92vw);
+  position:relative;
+  z-index:1;
+}
+
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);}
+p{margin:0 0 22px;font-size:18px;opacity:.92; line-height:1.35;}
+
+.btns{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:2;
+}
+
+button{
+  border:0;
+  padding:14px 20px;
+  border-radius:999px;
+  font-size:18px;
+  cursor:pointer;
+  transition: transform .18s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,.14);
+  user-select:none;
+  touch-action: manipulation;
+}
+
+#yes{
+  background:#ff3b6e;
+  color:white;
+  transform: scale(1);
+  will-change: transform;
+  z-index:3;
+}
+
+#no{
+  background:white;
+  color:#333;
+  border:1px solid #00000010;
+  position:relative;
+  z-index:9998; /* stays above most things */
+}
+
+.flight{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:18px;
+  opacity:.92;
+}
+
+.plane{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  animation: fly 3.5s ease-in-out infinite alternate;
+  will-change: transform;
+  white-space:nowrap;
+}
+@keyframes fly{ from{transform:translateX(-20px);} to{transform:translateX(20px);} }
+
+.scarlet{
+  cursor:pointer;
+  padding:6px 10px;
+  border-radius:999px;
+  user-select:none;
+  transition: transform .15s ease, background .15s ease;
+}
+.scarlet:hover{ background: rgba(255,255,255,.55); transform: translateY(-1px); }
+.scarletEmoji{ font-size:22px; display:inline-block; }
+
+.signWrap{ display:grid; place-items:center; margin-top:14px; }
+.sign{
+  width:min(500px,92%);
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.75));
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:18px;
+  box-shadow:0 18px 50px rgba(0,0,0,.12);
+  padding:18px;
+  text-align:left;
+}
+.sign h2{ margin:0; font-size:20px; }
+.rows{ margin-top:12px; display:grid; gap:8px; }
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 12px;
+  background:rgba(0,0,0,.03);
+  border-radius:12px;
+  font-size:15px;
+}
+.row strong{ font-weight:700; }
+
+.hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+.heart{ position:absolute; opacity:.9; animation: floatUp linear forwards; }
+@keyframes floatUp{
+  from{ transform: translateY(0) rotate(0deg); opacity:.9; }
+  to{ transform: translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+/* tiny “how” button */
+.howBtn{
+  position:absolute;
+  right:14px;
+  bottom:12px;
+  font-size:11px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(0,0,0,.08);
+  color:#333;
+  box-shadow:none;
+  opacity:.75;
+}
+.howBtn:hover{ opacity:1; transform:none; }
+
+/* source modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  place-items:center;
+  z-index:100000;
+  padding:18px;
+}
+.modalInner{
+  width:min(900px, 96vw);
+  max-height:85vh;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:18px;
+  box-shadow:0 25px 80px rgba(0,0,0,.25);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.modalTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.modalTop strong{ font-size:14px; }
+.modalTop button{
+  font-size:12px;
+  padding:8px 12px;
+  background:#ff3b6e;
+  color:white;
+}
+pre{
+  margin:0;
+  padding:14px;
+  overflow:auto;
+  font-size:12px;
+  line-height:1.35;
+  white-space:pre;
+}
+</style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <!-- content is rendered by JS -->
+    <button class="howBtn" id="howBtn">Find out how I made this</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="modal" id="modal">
+    <div class="modalInner">
+      <div class="modalTop">
+        <strong>How I made this (the full HTML)</strong>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button id="copyBtn">Copy</button>
+          <button id="closeBtn" style="background:#333;">Close</button>
+        </div>
+      </div>
+      <pre id="sourcePre"></pre>
+    </div>
+  </div>
+
+<script>
+/* ---------------------------
+   State / Elements
+--------------------------- */
+const card = document.getElementById('card');
+const hearts = document.getElementById('hearts');
+
+const modal = document.getElementById('modal');
+const sourcePre = document.getElementById('sourcePre');
+const howBtn = document.getElementById('howBtn');
+const copyBtn = document.getElementById('copyBtn');
+const closeBtn = document.getElementById('closeBtn');
+
+let stage = 0; // 0..2 intro story; 3 = valentine screen; 4 = confirm screen; 5 = final
+let dodging = false;
+let confirmed = false;
+
+let yesScale = 1;
+let dodgeCount = 0;
+
+// Plane speed control
+const basePlaneDuration = 3.5;
+const minPlaneDuration  = 0.6;
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+/* ---------------------------
+   Rendering
+--------------------------- */
+function render(){
+  // keep the tiny “how” button always present at bottom of the card
+  const howButtonHTML = `<button class="howBtn" id="howBtn">Find out how I made this</button>`;
+
+  if(stage === 0){
+    card.innerHTML = `
+      <h1>Hey you 💌</h1>
+      <p>Hey!! I made this website for you. As you know I sent you post last week...</p>
+      <div class="btns"><button id="next">Next ➜</button></div>
+      ${howButtonHTML}
+    `;
+  } else if(stage === 1){
+    card.innerHTML = `
+      <h1>About that post… 📮</h1>
+      <p>That post which you never ended up getting was actually a <strong>bright red card</strong>.</p>
+      <div class="btns"><button id="next">Next ➜</button></div>
+      ${howButtonHTML}
+    `;
+  } else if(stage === 2){
+    card.innerHTML = `
+      <h1>Plot twist 😅</h1>
+      <p>Unfortunately, it had exactly what is on this website but in the form of a card, chocolates, and lots of heart confetti. <strong>Who knows who got it in the end...</strong></p>
+      <div class="btns"><button id="next">Okay… show me 😳</button></div>
+      ${howButtonHTML}
+    `;
+  } else if(stage === 3){
+    card.innerHTML = `
+      <h1>Scarlet 💌</h1>
+      <p>Will you be my Valentine?</p>
+
+      <div class="btns" id="btns">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 😜</button>
+      </div>
+
+      <div class="flight">
+        <span class="plane" id="plane">✈️ <strong>Charlie</strong></span>
+        <span>➡️</span>
+        <span class="scarlet" id="scarlet" title="Click me 😳">
+          <span class="scarletEmoji" id="scarletEmoji">👩🏻‍🦱</span>
+          <strong>Scarlet</strong>
+        </span>
+      </div>
+
+      <small style="opacity:.8">Also.. don't try and click no, it won't let you x</small>
+      ${howButtonHTML}
+    `;
+  } else if(stage === 4){
+    card.innerHTML = `
+      <h1>Are you sure? 💞</h1>
+      <p>This decision may result in a great dinner out..</p>
+      <div class="btns">
+        <button id="confirmYes" style="background:#ff3b6e;color:#fff;">Absolutely 💘</button>
+      </div>
+      ${howButtonHTML}
+    `;
+  } else if(stage === 5){
+    card.innerHTML = `
+      <h1>Reservation Booked ✅</h1>
+
+      <div class="signWrap">
+        <div class="sign" role="img" aria-label="Reservation booked sign">
+          <h2>Miller &amp; Carter Steakhouse</h2>
+          <div class="rows">
+            <div class="row"><span>Guests</span><strong>2x (Charlie and Scarlet)</strong></div>
+            <div class="row"><span>Time</span><strong>16:30</strong></div>
+            <div class="row"><span>Date</span><strong>Valentine’s Day</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;font-size:18px;">
+        See you in <strong>Bournemouth</strong> twin!!!! 😉
+      </p>
+      ${howButtonHTML}
+    `;
+  }
+
+  // rebind how button every render (because innerHTML replaces it)
+  document.getElementById('howBtn').addEventListener('click', showSource);
+
+  // stage-specific listeners
+  const next = document.getElementById('next');
+  if(next){
+    next.addEventListener('click', () => {
+      stage++;
+      render();
+      if(stage === 3) wireValentine();
+    });
+  }
+
+  if(stage === 4){
+    const confirmYes = document.getElementById('confirmYes');
+    confirmYes.addEventListener('click', () => {
+      stage = 5;
+      render();
+      // BIG confetti for ~5 seconds
+      startConfettiBurst(5200);
+    });
+  }
+}
+
+/* ---------------------------
+   Valentine page logic
+--------------------------- */
+function wireValentine(){
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const plane  = document.getElementById('plane');
+  const scarlet = document.getElementById('scarlet');
+  const scarletEmoji = document.getElementById('scarletEmoji');
+
+  let blushing=false;
+
+  function updatePlaneSpeed(){
+    // map scale 1..10 -> duration base..min
+    const t = clamp((yesScale - 1) / 9, 0, 1);
+    const dur = basePlaneDuration + (minPlaneDuration - basePlaneDuration) * t;
+    plane.style.animationDuration = dur.toFixed(2) + "s";
+  }
+
+  function ensureNoIsFixed(){
+    if(dodging) return;
+    const r = noBtn.getBoundingClientRect();
+    noBtn.style.position = "fixed";
+    noBtn.style.left = r.left + "px";
+    noBtn.style.top  = r.top  + "px";
+    // IMPORTANT: always above YES, even when YES goes huge
+    noBtn.style.zIndex = "2147483647";
+    dodging = true;
+  }
+
+  function rectsOverlap(a, b, buffer=0){
+    const ax1=a.x-buffer, ay1=a.y-buffer, ax2=a.x+a.w+buffer, ay2=a.y+a.h+buffer;
+    const bx1=b.left, by1=b.top, bx2=b.right, by2=b.bottom;
+    return !(ax2 < bx1 || ax1 > bx2 || ay2 < by1 || ay1 > by2);
+  }
+
+  function growYes(){
+    dodgeCount++;
+
+    // quicker growth after 3 dodges, then accelerates fast
+    const increment = (dodgeCount <= 3)
+      ? 0.12
+      : (0.40 + (dodgeCount-3)*0.14);
+
+    yesScale += increment;
+
+    // Keep YES on top visually, but NO must still sit above it
+    yesBtn.style.zIndex = "999999";
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    updatePlaneSpeed();
+
+    // Once huge, center it
+    if(yesScale > 6){
+      yesBtn.style.position = "fixed";
+      yesBtn.style.left = "50%";
+      yesBtn.style.top  = "50%";
+      yesBtn.style.transform = `translate(-50%,-50%) scale(${yesScale})`;
+      yesBtn.style.zIndex = "999999"; // still below NO
+    }
+
+    // Once it basically fills the page, let clicking it continue
+    if(yesScale > 11){
+      yesBtn.textContent = "YES 💖💖💖";
+    }
+  }
+
+  function dodge(){
+    ensureNoIsFixed();
+    growYes();
+
+    // Always compute YES rect after it might have become fixed/huge
+    const yesRect = yesBtn.getBoundingClientRect();
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+
+    const pad = 16;
+    const maxX = window.innerWidth - w - pad;
+    const maxY = window.innerHeight - h - pad;
+
+    let x, y, tries = 0;
+
+    do {
+      x = rand(pad, maxX);
+      y = rand(pad, maxY);
+      tries++;
+      if(tries > 80) break;
+    } while (rectsOverlap({x,y,w,h}, yesRect, 24)); // bigger buffer so it never covers YES
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
+
+  // NO interactions
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('mousemove', dodge);
+  noBtn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); dodge(); });
+  noBtn.addEventListener('click', (e)=>{ e.preventDefault(); dodge(); });
+
+  // Scarlet blush toggle
+  scarlet.addEventListener('click', ()=>{
+    blushing = !blushing;
+    scarletEmoji.textContent = blushing ? "👩🏻‍🦱💞" : "👩🏻‍🦱";
+    scarlet.style.background = blushing ? "rgba(255,59,110,.16)" : "";
+    scarlet.style.transform  = blushing ? "scale(1.03)" : "";
+    if(blushing) confetti(14);
+  });
+
+  // YES -> confirmation
+  yesBtn.addEventListener('click', ()=>{
+    if(confirmed) return;
+    confirmed = true;
+    stage = 4;
+    render();
+  });
+
+  // init plane speed
+  updatePlaneSpeed();
+
+  // keep NO away on resize
+  window.addEventListener('resize', ()=>{
+    if(dodging) dodge();
+  });
+}
+
+/* ---------------------------
+   Confetti
+--------------------------- */
+function confetti(n=30){
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent = Math.random()<.5 ? "💖" : "💘";
+    h.style.left = rand(0, window.innerWidth) + "px";
+    h.style.bottom = "-30px";
+    h.style.fontSize = rand(18, 34) + "px";
+    h.style.animationDuration = rand(1.4, 3.0) + "s";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(), 3800);
+  }
+}
+
+// lots of confetti for ~5 seconds
+function startConfettiBurst(durationMs=5000){
+  const endAt = Date.now() + durationMs;
+
+  // burst frequency: heavy but safe
+  const timer = setInterval(()=>{
+    confetti(22);
+    if(Date.now() >= endAt) clearInterval(timer);
+  }, 140);
+
+  // extra initial pop
+  confetti(40);
+}
+
+/* ---------------------------
+   “How I made this” modal
+--------------------------- */
+function showSource(){
+  // Pull the *current* HTML source from the page itself.
+  // This includes your edits, so she sees the real thing.
+  sourcePre.textContent = "<!doctype html>\n" + document.documentElement.outerHTML;
+
+  modal.style.display = "grid";
+}
+
+closeBtn.addEventListener('click', ()=> modal.style.display = "none");
+modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.style.display = "none"; });
+
+copyBtn.addEventListener('click', async ()=>{
+  try{
+    await navigator.clipboard.writeText(sourcePre.textContent);
+    copyBtn.textContent = "Copied!";
+    setTimeout(()=>copyBtn.textContent="Copy", 1200);
+  }catch(err){
+    alert("Copy failed — you can select and copy manually.");
+  }
+});
+
+/* ---------------------------
+   Start
+--------------------------- */
+render();
+</script>
+</body>
+</html>
